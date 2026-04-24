@@ -1,0 +1,72 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Retour"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mes Réservations</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div *ngIf="reservations.length === 0" class="empty-state">
+    <ion-icon name="calendar-outline"></ion-icon>
+    <h3>Aucune réservation</h3>
+    <p>Explorez les parcs et plages pour faire votre première réservation !</p>
+    <ion-button routerLink="/home" color="primary">
+      <ion-icon name="compass-outline" slot="start"></ion-icon>
+      Explorer
+    </ion-button>
+  </div>
+
+  <div *ngIf="reservations.length > 0">
+    <div class="section-header">
+      <h3>{{ reservations.length }} réservation{{ reservations.length > 1 ? 's' : '' }}</h3>
+    </div>
+
+    <ion-card *ngFor="let res of reservations; let i = index" class="reservation-card">
+      <ion-card-header>
+        <div class="res-card-top">
+          <div>
+            <ion-card-subtitle>{{ res.type }}</ion-card-subtitle>
+            <ion-card-title>{{ res.destination }}</ion-card-title>
+          </div>
+          <ion-badge [color]="res.status === 'Confirmée' ? 'success' : 'warning'">
+            {{ res.status }}
+          </ion-badge>
+        </div>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="res-details">
+          <div class="res-detail-item">
+            <ion-icon name="calendar-outline" color="primary"></ion-icon>
+            <span>{{ res.date }}</span>
+          </div>
+          <div class="res-detail-item">
+            <ion-icon name="people-outline" color="primary"></ion-icon>
+            <span>{{ res.persons }} personne{{ res.persons > 1 ? 's' : '' }}</span>
+          </div>
+          <div class="res-detail-item">
+            <ion-icon name="cash-outline" color="success"></ion-icon>
+            <span>{{ res.total }}€</span>
+          </div>
+          <div class="res-detail-item">
+            <ion-icon name="person-outline" color="medium"></ion-icon>
+            <span>{{ res.name }}</span>
+          </div>
+        </div>
+        <div class="res-actions">
+          <ion-button fill="outline" color="danger" size="small" (click)="cancelReservation(i)">
+            <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+            Annuler
+          </ion-button>
+          <ion-button fill="outline" color="primary" size="small" (click)="shareReservation(res)">
+            <ion-icon name="share-outline" slot="start"></ion-icon>
+            Partager
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

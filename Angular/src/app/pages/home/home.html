@@ -1,0 +1,328 @@
+<header>
+  <nav class="navbar">
+    <div class="logo">Mada Guide</div>
+    <ul class="nav-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#parc">Parcs</a></li>
+      <li><a href="#plage">Plages</a></li>
+      <li><a href="#info">Informations</a></li>
+    </ul>
+    <div class="login">Connexion</div>
+  </nav>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="badge">L'île rouge vous attend</div>
+  <h1>Découvrez <br> <span>Madagascar</span></h1>
+  <p>Explorez les paysages uniques, de la forêt de pierres aux plages de sable blanc.</p>
+  <div class="buttons">
+    <a href="#parc" class="btn btn-light">Explorer les Parcs</a>
+    <a href="#plage" class="btn btn-outline">Voir les Plages</a>
+  </div>
+</section>
+
+<section class="parcs" id="parc">
+
+  <div class="parcs-header">
+    <span class="parcs-badge">🌿 Destinations phares</span>
+    <h2 class="parcs-title">Explorez nos Parcs Nationaux</h2>
+    <p class="parcs-subtitle">
+      De la forêt tropicale aux canyons de grès, Madagascar abrite des écosystèmes 
+      uniques au monde. Choisissez votre aventure parmi nos parcs soigneusement sélectionnés.
+    </p>
+  </div>
+
+  @if (isLoadingParcs) {
+    <div class="parcs-loading">
+      <span class="spinner"></span>
+      <p>Chargement des parcs...</p>
+    </div>
+  } @else if (errorParcs) {
+    <p class="parcs-error">{{ errorParcs }}</p>
+  } @else if (parcs.length === 0) {
+    <p class="parcs-empty">Aucun parc disponible.</p>
+  } @else {
+    <div class="parcs-grid">
+      @for (parc of parcs; track parc.id) {
+        <div class="parc-card">
+
+          <div class="parc-card__image-wrapper">
+            <img [src]="parc.image" [alt]="parc.name" class="parc-card__image" />
+            <span class="parc-card__difficulty" [class]="'difficulty--' + parc.difficulty.toLowerCase()">
+              {{ parc.difficulty }}
+            </span>
+          </div>
+
+          <div class="parc-card__body">
+            <h3 class="parc-card__name">{{ parc.name }}</h3>
+            <p class="parc-card__location">
+              <span class="icon">📍</span> {{ parc.location }}
+            </p>
+            <p class="parc-card__description">{{ parc.description }}</p>
+
+            <div class="parc-card__meta">
+              <div class="meta-item">
+                <span class="meta-icon">⏱</span>
+                <span>{{ parc.duration }}</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-icon">👥</span>
+                <span>Max {{ parc.maxGroup }} pers.</span>
+              </div>
+            </div>
+
+            <div class="parc-card__highlights">
+              @for (highlight of parc.highlights; track highlight) {
+                <span class="highlight-tag">{{ highlight }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="parc-card__footer">
+            <div class="parc-card__price">
+              <span class="price-amount">{{ parc.price | number:'1.0-0' }}</span>
+              <span class="price-currency">Ar</span>
+            </div>
+            <button class="parc-card__btn">Réserver</button>
+          </div>
+
+        </div>
+      }
+    </div>
+  }
+
+</section>
+
+<section class="plages" id="plage">
+
+  <div class="plages-header">
+    <span class="plages-badge">🌊 Côtes & Lagons</span>
+    <h2 class="plages-title">Nos Plus Belles Plages</h2>
+    <p class="plages-subtitle">
+      Des eaux turquoise aux sables immaculés, les plages de Madagascar offrent
+      un cadre idyllique entre nature sauvage et douceur tropicale.
+    </p>
+  </div>
+
+  @if (isLoadingPlages) {
+    <div class="plages-loading">
+      <span class="plages-spinner"></span>
+      <p>Chargement des plages...</p>
+    </div>
+  } @else if (errorPlages) {
+    <p class="plages-error">{{ errorPlages }}</p>
+  } @else if (plages.length === 0) {
+    <p class="plages-empty">Aucune plage disponible.</p>
+  } @else {
+    <div class="plages-grid">
+      @for (plage of plages; track plage.id) {
+        <div class="plage-card">
+
+          <div class="plage-card__image-wrapper">
+            <img [src]="plage.image" [alt]="plage.name" class="plage-card__image" />
+            <div class="plage-card__badges">
+              <span class="plage-card__rating">⭐ {{ plage.rating }}</span>
+              <span class="plage-card__season">🗓 {{ plage.bestSeason }}</span>
+            </div>
+          </div>
+
+          <div class="plage-card__body">
+            <h3 class="plage-card__name">{{ plage.name }}</h3>
+            <p class="plage-card__region">📍 {{ plage.region }}</p>
+            <p class="plage-card__description">{{ plage.description }}</p>
+
+            <div class="plage-card__meta">
+              <div class="meta-item">
+                <span>🌡</span>
+                <span>{{ plage.waterTemp }}°C</span>
+              </div>
+              <div class="meta-item">
+                <span>🛡</span>
+                <span>{{ plage.safety }}</span>
+              </div>
+            </div>
+
+            <div class="plage-card__activities">
+              @for (activity of plage.activities; track activity) {
+                <span class="activity-tag">{{ activity }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="plage-card__footer">
+            <div class="plage-card__price">
+              <span class="price-amount">{{ plage.price | number:'1.0-0' }}</span>
+              <span class="price-currency">Ar</span>
+            </div>
+            <button class="plage-card__btn">Réserver</button>
+          </div>
+
+        </div>
+      }
+    </div>
+  }
+
+</section>
+
+<section class="infos" id="info">
+
+  <div class="infos-header">
+    <span class="infos-badge">📋 Avant de partir</span>
+    <h2 class="infos-title">Informations Pratiques</h2>
+    <p class="infos-subtitle">
+      Tout ce qu'il faut savoir pour préparer votre voyage à Madagascar
+      en toute sérénité.
+    </p>
+  </div>
+
+  <div class="infos-grid">
+
+    <div class="info-card">
+      <div class="info-card__icon">🛂</div>
+      <h3 class="info-card__title">Visa & Entrée</h3>
+      <p class="info-card__text">
+        Le visa est obligatoire pour tous les ressortissants étrangers.
+        Il s'obtient à l'arrivée à l'aéroport pour un séjour jusqu'à 30 jours,
+        renouvelable sur place jusqu'à 90 jours.
+      </p>
+      <ul class="info-card__list">
+        <li>Passeport valide 6 mois minimum</li>
+        <li>Visa à l'arrivée : 33 000 Ar</li>
+        <li>Billet retour obligatoire</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card__icon">💉</div>
+      <h3 class="info-card__title">Santé & Vaccins</h3>
+      <p class="info-card__text">
+        Aucun vaccin n'est officiellement obligatoire, mais plusieurs sont
+        fortement recommandés avant le départ pour voyager en sécurité.
+      </p>
+      <ul class="info-card__list">
+        <li>Antipaludéen recommandé</li>
+        <li>Hépatite A & B conseillée</li>
+        <li>Typhoïde & Rage selon zones</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card__icon">💱</div>
+      <h3 class="info-card__title">Monnaie & Budget</h3>
+      <p class="info-card__text">
+        La monnaie locale est l'Ariary (Ar). Les euros et dollars sont
+        acceptés dans les grands hôtels. Prévoyez du liquide pour les zones rurales.
+      </p>
+      <ul class="info-card__list">
+        <li>1 € ≈ 4 800 Ar</li>
+        <li>Distributeurs dans les grandes villes</li>
+        <li>Budget moyen : 50–100 € / jour</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card__icon">🌦</div>
+      <h3 class="info-card__title">Climat & Saisons</h3>
+      <p class="info-card__text">
+        Madagascar connaît deux saisons principales. La saison sèche est
+        idéale pour voyager, la saison des pluies peut rendre certaines
+        pistes impraticables.
+      </p>
+      <ul class="info-card__list">
+        <li>Saison sèche : Avril – Novembre</li>
+        <li>Saison des pluies : Déc – Mars</li>
+        <li>Cyclones possibles : Jan – Mar</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card__icon">✈️</div>
+      <h3 class="info-card__title">Transport & Déplacements</h3>
+      <p class="info-card__text">
+        Les routes peuvent être difficiles en dehors des axes principaux.
+        La location de 4x4 avec chauffeur est la solution la plus pratique
+        pour explorer l'île.
+      </p>
+      <ul class="info-card__list">
+        <li>Vols intérieurs disponibles</li>
+        <li>Taxi-brousse économique</li>
+        <li>4x4 + chauffeur recommandé</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card__icon">📱</div>
+      <h3 class="info-card__title">Connectivité & Sécurité</h3>
+      <p class="info-card__text">
+        La couverture réseau est bonne dans les villes mais limitée en
+        brousse. Le pays est globalement sûr pour les touristes avec
+        quelques précautions d'usage.
+      </p>
+      <ul class="info-card__list">
+        <li>SIM locale : Telma, Orange, Airtel</li>
+        <li>WiFi dans la plupart des hôtels</li>
+        <li>Éviter les sorties nocturnes isolées</li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="footer">
+
+  <div class="footer__top">
+
+    <div class="footer__brand">
+      <div class="footer__logo">Mada Guide</div>
+      <p class="footer__tagline">
+        Votre compagnon de voyage pour découvrir l'île rouge sous toutes ses facettes.
+      </p>
+      <div class="footer__socials">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">🐦</a>
+      </div>
+    </div>
+
+    <div class="footer__links">
+      <h4>Explorer</h4>
+      <ul>
+        <li><a href="#">Parcs Nationaux</a></li>
+        <li><a href="#">Plages & Côtes</a></li>
+        <li><a href="#">Faune & Flore</a></li>
+        <li><a href="#">Culture locale</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__links">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="#">Visa & Entrée</a></li>
+        <li><a href="#">Santé & Vaccins</a></li>
+        <li><a href="#">Climat</a></li>
+        <li><a href="#">Transport</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Nous contacter</a></li>
+        <li><a href="#">Partenaires</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer__bottom">
+    <p>© 2026 MadaGuide. Tous droits réservés.</p>
+    <div class="footer__legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique de confidentialité</a>
+    </div>
+  </div>
+
+</footer>

@@ -1,0 +1,242 @@
+.header-image {
+  height: 250px;
+  background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+
+  .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+
+    h2 {
+      margin: 0 0 8px 0;
+      font-weight: 800;
+      font-size: 1.8em;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1em;
+      opacity: 0.9;
+    }
+  }
+}
+
+.list-container {
+  background: transparent;
+}
+
+.plage-item {
+  --padding-start: 16px;
+  --padding-end: 8px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  margin-bottom: 8px;
+
+  ion-thumbnail {
+    --size: 90px;
+    --border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  h2 {
+    font-weight: 700;
+    font-size: 1.15em;
+    margin-bottom: 6px;
+    color: var(--ion-color-dark);
+  }
+
+  .description {
+    font-size: 0.95em;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+
+    .rating {
+      font-weight: bold;
+      color: var(--ion-color-warning);
+      font-size: 0.95em;
+    }
+  }
+
+  .item-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    ion-button {
+      --padding-start: 6px;
+      --padding-end: 6px;
+    }
+  }
+}
+
+.modal-region {
+  font-size: 0.9em;
+  color: var(--ion-color-medium);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.modal-title {
+  font-size: 1.5em;
+  font-weight: 800;
+  color: var(--ion-color-dark);
+  margin: 0;
+}
+
+.modal-rating {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: var(--ion-color-warning);
+}
+
+.beach-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+
+  .beach-info-item {
+    background: var(--ion-color-light);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+
+    ion-icon {
+      font-size: 22px;
+    }
+
+    span {
+      font-size: 0.75em;
+      color: var(--ion-color-medium);
+    }
+
+    strong {
+      font-size: 0.9em;
+      font-weight: 700;
+      color: var(--ion-color-dark);
+    }
+  }
+}
+
+.section-title {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--ion-color-dark);
+  margin: 20px 0 10px;
+}
+
+.modal-description {
+  font-size: 1em;
+  line-height: 1.6;
+  color: var(--ion-color-medium);
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.modal-book-btn {
+  --border-radius: 14px;
+  margin-top: 24px;
+  height: 52px;
+  font-weight: 700;
+  font-size: 1.05em;
+}
+
+.reservation-header {
+  text-align: center;
+  padding: 16px;
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  margin-bottom: 20px;
+
+  h3 {
+    font-weight: 800;
+    font-size: 1.2em;
+    margin: 8px 0 4px;
+    color: var(--ion-color-dark);
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    margin: 0;
+    font-size: 0.9em;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.res-input {
+  --background: var(--ion-color-light);
+  --border-radius: 12px;
+  border-radius: 12px;
+}
+
+.price-summary {
+  background: rgba(var(--ion-color-tertiary-rgb), 0.12);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 20px 0 8px;
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 0.95em;
+    color: var(--ion-color-dark);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &.total {
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 1.1em;
+
+      strong {
+        color: var(--ion-color-tertiary-shade);
+        font-size: 1.2em;
+      }
+    }
+  }
+}
+
+.confirm-btn {
+  --border-radius: 14px;
+  height: 52px;
+  font-weight: 700;
+  font-size: 1.05em;
+  margin-top: 8px;
+}

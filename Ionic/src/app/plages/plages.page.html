@@ -1,0 +1,209 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="tertiary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Retour"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Plages Paradisiaques</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToReservations()">
+        <ion-icon name="calendar-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="header-image">
+    <div class="overlay">
+      <h2>Évadez-vous 🌊</h2>
+      <p>Les joyaux côtiers à ne surtout pas manquer.</p>
+    </div>
+  </div>
+
+  <ion-list lines="full" class="ion-margin-top list-container">
+    <ion-item *ngFor="let plage of plages" class="plage-item" detail="false" button (click)="openDetail(plage)">
+      <ion-thumbnail slot="start">
+        <img [alt]="plage.name" [src]="plage.image" />
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ plage.name }}</h2>
+        <p class="description">{{ plage.description }}</p>
+        <div class="item-footer">
+          <ion-note color="medium">{{ plage.region }}</ion-note>
+          <span class="rating">⭐ {{ plage.rating }}</span>
+        </div>
+      </ion-label>
+      <div slot="end" class="item-actions">
+        <ion-button fill="clear" color="tertiary" size="small"
+          (click)="$event.stopPropagation(); openDetail(plage)">
+          <ion-icon name="information-circle-outline"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" color="primary" size="small"
+          (click)="$event.stopPropagation(); openReservation(plage)">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<ion-modal [isOpen]="isDetailOpen" (ionModalDidDismiss)="closeDetail()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="tertiary">
+        <ion-title>{{ selectedPlage?.name }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeDetail()">
+            <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding" *ngIf="selectedPlage">
+      <img [src]="selectedPlage.image" [alt]="selectedPlage.name"
+        style="width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:16px;" />
+
+      <div class="modal-region">📍 {{ selectedPlage.region }}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 class="modal-title">{{ selectedPlage.name }}</h2>
+        <div class="modal-rating">⭐ {{ selectedPlage.rating }}</div>
+      </div>
+
+      <div class="beach-info-grid">
+        <div class="beach-info-item">
+          <ion-icon name="water-outline" color="tertiary"></ion-icon>
+          <span>Eau</span>
+          <strong>{{ selectedPlage.waterTemp }}°C</strong>
+        </div>
+        <div class="beach-info-item">
+          <ion-icon name="sunny-outline" color="warning"></ion-icon>
+          <span>Météo</span>
+          <strong>{{ selectedPlage.bestSeason }}</strong>
+        </div>
+        <div class="beach-info-item">
+          <ion-icon name="cash-outline" color="tertiary"></ion-icon>
+          <span>Excursion</span>
+          <strong>{{ selectedPlage.price }} Ar</strong>
+        </div>
+        <div class="beach-info-item">
+          <ion-icon name="shield-checkmark-outline" color="success"></ion-icon>
+          <span>Sécurité</span>
+          <strong>{{ selectedPlage.safety }}</strong>
+        </div>
+      </div>
+
+      <div class="section-title">Description</div>
+      <p class="modal-description">{{ selectedPlage.fullDescription }}</p>
+
+      <div class="section-title">Activités disponibles</div>
+      <div class="highlights">
+        <ion-chip *ngFor="let act of selectedPlage.activities" color="tertiary" outline>
+          {{ act }}
+        </ion-chip>
+      </div>
+
+      <div class="section-title">Équipements</div>
+      <ion-list lines="none">
+        <ion-item *ngFor="let eq of selectedPlage.amenities">
+          <ion-icon name="checkmark-circle-outline" color="tertiary" slot="start"></ion-icon>
+          <ion-label>{{ eq }}</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-button expand="block" color="tertiary" class="modal-book-btn"
+        (click)="openReservation(selectedPlage)">
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+        Réserver une excursion
+      </ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<ion-modal [isOpen]="isReservationOpen" (ionModalDidDismiss)="closeReservation()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Réservation</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeReservation()">
+            <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding" *ngIf="plageForReservation">
+
+      <div class="reservation-header">
+        <ion-icon name="umbrella-outline" color="tertiary" style="font-size:32px;"></ion-icon>
+        <h3>{{ plageForReservation.name }}</h3>
+        <p>📍 {{ plageForReservation.region }}</p>
+      </div>
+
+      <div class="form-group">
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="reservation.name"
+            label="Nom complet" labelPlacement="floating"
+            placeholder="Votre nom">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="reservation.email"
+            type="email" label="Email" labelPlacement="floating"
+            placeholder="votre@email.com">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="reservation.date"
+            type="date" label="Date souhaitée" labelPlacement="floating">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="people-outline" slot="start" color="primary"></ion-icon>
+          <ion-select [(ngModel)]="reservation.persons"
+            label="Nombre de personnes" labelPlacement="floating"
+            interface="action-sheet">
+            <ion-select-option *ngFor="let n of [1,2,3,4,5,6,7,8]" [value]="n">
+              {{ n }} personne{{ n > 1 ? 's' : '' }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="chatbox-outline" slot="start" color="primary"></ion-icon>
+          <ion-textarea [(ngModel)]="reservation.notes"
+            label="Demandes spéciales" labelPlacement="floating"
+            placeholder="Équipements, services..." rows="3">
+          </ion-textarea>
+        </ion-item>
+      </div>
+
+      <div class="price-summary">
+        <div class="price-row">
+          <span>Prix excursion/pers.</span>
+          <strong>{{ plageForReservation.price }} Ar</strong>
+        </div>
+        <div class="price-row">
+          <span>Nombre de personnes</span>
+          <strong>{{ reservation.persons }}</strong>
+        </div>
+        <div class="price-row total">
+          <span>Total estimé</span>
+          <strong>{{ plageForReservation.price * reservation.persons }} Ar</strong>
+        </div>
+      </div>
+
+      <ion-button expand="block" color="primary" (click)="confirmReservation()" class="confirm-btn">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Confirmer la réservation
+      </ion-button>
+
+    </ion-content>
+  </ng-template>
+</ion-modal>

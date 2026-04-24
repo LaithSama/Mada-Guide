@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Guide Madagascar</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToReservations()">
+        <ion-icon name="calendar-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <ion-button *ngIf="user">
+        {{ user.nomCpl }} ({{ user.email }})
+      </ion-button>
+
+      <ion-button (click)="logout()" fill="clear" color="danger">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Guide Madagascar</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="welcome-section">
+    <h2>Bienvenue</h2>
+    <p>Préparez votre prochain voyage en explorant les meilleures destinations de l'île rouge.</p>
+  </div>
+
+  <ion-list lines="none">
+    <ion-card *ngFor="let cat of categories" (click)="navigateTo(cat.route)" class="category-card">
+      <img [src]="cat.image" [alt]="cat.title" />
+      <ion-card-header>
+        <ion-card-title>{{ cat.title }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ cat.description }}</p>
+        <div class="action-btn">
+          <ion-button fill="clear" color="primary">Explorer &rarr;</ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+</ion-content>

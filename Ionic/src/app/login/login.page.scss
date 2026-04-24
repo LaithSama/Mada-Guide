@@ -1,0 +1,138 @@
+.login-content {
+  --background: linear-gradient(0deg, #47b8ec 0%, #e3f2fd 100%);
+}
+
+.logo-section {
+  text-align: center;
+  padding: 32px 16px 24px;
+
+  .logo-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--ion-color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 24px rgba(var(--ion-color-primary-rgb), 0.4);
+
+    ion-icon {
+      font-size: 38px;
+      color: white;
+    }
+  }
+
+  h2 {
+    font-size: 1.6em;
+    font-weight: 800;
+    color: var(--ion-color-primary);
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 0.95em;
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+.form-card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px 20px 40px;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
+  margin-top: 8px;
+}
+
+.toggle-tabs {
+  display: flex;
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
+
+  button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: var(--ion-color-medium);
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &.active {
+      background: white;
+      color: var(--ion-color-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-item {
+  --background: rgb(54, 133, 223);
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --inner-padding-end: 8px;
+  border-radius: 12px;
+  margin-bottom: 4px;
+}
+
+.forgot-link {
+  text-align: right;
+  margin: 4px 4px 8px;
+
+  a {
+    font-size: 0.9em;
+    color: var(--ion-color-primary);
+    cursor: pointer;
+    font-weight: 600;
+  }
+}
+
+.main-btn {
+  --border-radius: 14px;
+  height: 52px;
+  font-size: 1.05em;
+  font-weight: 700;
+  margin-top: 8px;
+  box-shadow: 0 6px 20px rgba(var(--ion-color-primary-rgb), 0.4);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ion-color-light-shade);
+  }
+
+  span {
+    font-size: 0.85em;
+    color: var(--ion-color-medium);
+    white-space: nowrap;
+  }
+}
+
+.social-buttons {
+  ion-button {
+    --border-radius: 14px;
+    height: 48px;
+    font-weight: 600;
+  }
+}

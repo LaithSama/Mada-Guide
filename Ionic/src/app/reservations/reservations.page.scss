@@ -1,0 +1,99 @@
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+
+  ion-icon {
+    font-size: 72px;
+    color: var(--ion-color-light-shade);
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  ion-button {
+    --border-radius: 12px;
+  }
+}
+
+.section-header {
+  margin-bottom: 16px;
+
+  h3 {
+    font-weight: 700;
+    font-size: 1.1em;
+    color: var(--ion-color-dark);
+  }
+}
+
+.reservation-card {
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+  .res-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    ion-badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85em;
+    }
+  }
+
+  ion-card-subtitle {
+    font-size: 0.85em;
+    color: var(--ion-color-medium);
+    margin-bottom: 4px;
+  }
+
+  ion-card-title {
+    font-weight: 700;
+    font-size: 1.1em;
+  }
+}
+
+.res-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.res-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  span {
+    font-size: 0.9em;
+    color: var(--ion-color-dark);
+  }
+}
+
+.res-actions {
+  display: flex;
+  gap: 8px;
+
+  ion-button {
+    --border-radius: 10px;
+    flex: 1;
+  }
+}

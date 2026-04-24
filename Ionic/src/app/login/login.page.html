@@ -1,0 +1,107 @@
+<ion-content [fullscreen]="true" class="ion-padding login-content">
+
+  <div class="logo-section">
+    <div class="logo-circle">
+      <ion-icon name="leaf-outline"></ion-icon>
+    </div>
+    <h2>Guide Madagascar</h2>
+    <p>{{ isLogin ? 'Bienvenue de retour !' : 'Rejoignez-nous pour explorer l\'île rouge' }}</p>
+  </div>
+
+  <div class="form-card">
+    <div class="toggle-tabs">
+      <button [class.active]="isLogin" (click)="isLogin = true">Connexion</button>
+      <button [class.active]="!isLogin" (click)="isLogin = false">Inscription</button>
+    </div>
+
+    <!-- Connexion -->
+    <div *ngIf="isLogin" class="form-section">
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+        <ion-input
+          [(ngModel)]="loginData.email"
+          type="email"
+          placeholder="Votre adresse email"
+          label="Email"
+          labelPlacement="floating">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+        <ion-input
+          [(ngModel)]="loginData.mdp"
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Votre mot de passe"
+          label="Mot de passe"
+          labelPlacement="floating">
+        </ion-input>
+        <ion-button slot="end" fill="clear" (click)="showPassword = !showPassword">
+          <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" color="medium"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-button expand="block" class="main-btn" (click)="login()">
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        Se connecter
+      </ion-button>
+    </div>
+
+    <!-- Inscription -->
+    <div *ngIf="!isLogin" class="form-section">
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+        <ion-input
+          [(ngModel)]="registerData.name"
+          type="text"
+          placeholder="Votre nom complet"
+          label="Nom complet"
+          labelPlacement="floating">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+        <ion-input
+          [(ngModel)]="registerData.email"
+          type="email"
+          placeholder="Votre adresse email"
+          label="Email"
+          labelPlacement="floating">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+        <ion-input
+          [(ngModel)]="registerData.password"
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Créez un mot de passe"
+          label="Mot de passe"
+          labelPlacement="floating">
+        </ion-input>
+        <ion-button slot="end" fill="clear" (click)="showPassword = !showPassword">
+          <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" color="medium"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+        <ion-input
+          [(ngModel)]="registerData.confirmPassword"
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Confirmez votre mot de passe"
+          label="Confirmer le mot de passe"
+          labelPlacement="floating">
+        </ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="main-btn" (click)="register()">
+        <ion-icon name="person-add-outline" slot="start"></ion-icon>
+        Créer mon compte
+      </ion-button>
+    </div>
+
+  </div>
+
+</ion-content>

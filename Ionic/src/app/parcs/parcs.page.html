@@ -1,0 +1,207 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Retour"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Parcs Nationaux</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToReservations()">
+        <ion-icon name="calendar-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-intro">
+    <h3>Aventure Nature 🍃</h3>
+    <p>Découvrez notre sélection des plus beaux parcs nationaux, préparée avec passion.</p>
+  </div>
+
+  <ion-card *ngFor="let parc of parcs" class="parc-card">
+    <img [src]="parc.image" [alt]="parc.name" />
+    <ion-card-header>
+      <ion-card-subtitle class="location-text">
+        📍 {{ parc.location }}
+      </ion-card-subtitle>
+      <ion-card-title>{{ parc.name }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ parc.description }}</p>
+
+      <div class="badges">
+        <ion-badge [color]="parc.difficulty === 'Facile' ? 'success' : (parc.difficulty === 'Moyenne' ? 'warning' : 'danger')">
+          Niveau: {{ parc.difficulty }}
+        </ion-badge>
+        <ion-badge color="primary">{{ parc.price }} Ar / pers.</ion-badge>
+      </div>
+
+      <div class="card-actions">
+        <ion-button fill="outline" color="success" (click)="openDetail(parc)">
+          <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+          Détails
+        </ion-button>
+        <ion-button color="success" (click)="openReservation(parc)">
+          <ion-icon name="calendar-outline" slot="start"></ion-icon>
+          Réserver
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<ion-modal [isOpen]="isDetailOpen" (ionModalDidDismiss)="closeDetail()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="success">
+        <ion-title>{{ selectedParc?.name }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeDetail()">
+            <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding" *ngIf="selectedParc">
+      <img [src]="selectedParc.image" [alt]="selectedParc.name"
+        style="width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:16px;" />
+
+      <div class="modal-location">📍 {{ selectedParc.location }}</div>
+      <h2 class="modal-title">{{ selectedParc.name }}</h2>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <ion-icon name="flag-outline" color="success"></ion-icon>
+          <span>Niveau</span>
+          <strong>{{ selectedParc.difficulty }}</strong>
+        </div>
+        <div class="info-item">
+          <ion-icon name="cash-outline" color="success"></ion-icon>
+          <span>Prix</span>
+          <strong>{{ selectedParc.price }} Ar / pers.</strong>
+        </div>
+        <div class="info-item">
+          <ion-icon name="time-outline" color="success"></ion-icon>
+          <span>Durée</span>
+          <strong>{{ selectedParc.duration }}</strong>
+        </div>
+        <div class="info-item">
+          <ion-icon name="people-outline" color="success"></ion-icon>
+          <span>Groupe max</span>
+          <strong>{{ selectedParc.maxGroup }} pers.</strong>
+        </div>
+      </div>
+
+      <div class="section-title">À propos</div>
+      <p class="modal-description">{{ selectedParc.fullDescription }}</p>
+
+      <div class="section-title">Ce que vous verrez</div>
+      <div class="highlights">
+        <ion-chip *ngFor="let h of selectedParc.highlights" color="success" outline>{{ h }}</ion-chip>
+      </div>
+
+      <div class="section-title">Inclus</div>
+      <ion-list lines="none">
+        <ion-item *ngFor="let inc of selectedParc.includes">
+          <ion-icon name="checkmark-circle-outline" color="success" slot="start"></ion-icon>
+          <ion-label>{{ inc }}</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-button expand="block" color="success" class="modal-book-btn"
+        (click)="openReservation(selectedParc)">
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+        Réserver cette visite
+      </ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<ion-modal [isOpen]="isReservationOpen" (ionModalDidDismiss)="closeReservation()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Réservation</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeReservation()">
+            <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding" *ngIf="parcForReservation">
+
+      <div class="reservation-header">
+        <ion-icon name="leaf-outline" color="success" style="font-size:32px;"></ion-icon>
+        <h3>{{ parcForReservation.name }}</h3>
+        <p>📍 {{ parcForReservation.location }}</p>
+      </div>
+
+      <div class="form-group">
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="reservation.name"
+            label="Nom complet" labelPlacement="floating"
+            placeholder="Votre nom">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="reservation.email"
+            type="email" label="Email" labelPlacement="floating"
+            placeholder="votre@email.com">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="reservation.date"
+            type="date" label="Date de visite" labelPlacement="floating">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="people-outline" slot="start" color="primary"></ion-icon>
+          <ion-select [(ngModel)]="reservation.persons"
+            label="Nombre de personnes" labelPlacement="floating"
+            interface="action-sheet">
+            <ion-select-option *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]" [value]="n">
+              {{ n }} personne{{ n > 1 ? 's' : '' }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none" class="res-input">
+          <ion-icon name="chatbox-outline" slot="start" color="primary"></ion-icon>
+          <ion-textarea [(ngModel)]="reservation.notes"
+            label="Notes spéciales" labelPlacement="floating"
+            placeholder="Allergies, accessibilité..." rows="3">
+          </ion-textarea>
+        </ion-item>
+      </div>
+
+      <div class="price-summary">
+        <div class="price-row">
+          <span>Prix par personne</span>
+          <strong>{{ parcForReservation.price }} Ar</strong>
+        </div>
+        <div class="price-row">
+          <span>Nombre de personnes</span>
+          <strong>{{ reservation.persons }}</strong>
+        </div>
+        <div class="price-row total">
+          <span>Total estimé</span>
+          <strong>{{ parcForReservation.price * reservation.persons }} Ar</strong>
+        </div>
+      </div>
+
+      <ion-button expand="block" color="primary" (click)="confirmReservation()" class="confirm-btn">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Confirmer la réservation
+      </ion-button>
+
+    </ion-content>
+  </ng-template>
+</ion-modal>
